@@ -5,7 +5,7 @@
 - `scripts/setup.ps1`, `scripts/setup.sh` — generate four random passwords, `ALTER USER` all four, write `db-accounts.local.txt`.
 - `campus_food.sql` — comment in section 7 says the demo passwords are public and must be changed.
 - `.gitignore` — ignore `db-accounts.local.txt` and `web/storage/throttle/`.
-- `scripts/start.ps1`, `scripts/start.sh`, `README.md`, `.claude/launch.json` — start the built-in server with `web/router.php`.
+- `scripts/start.ps1`, `scripts/start.sh`, `README.md` — start the built-in server with `web/router.php`.
 
 ## New files
 

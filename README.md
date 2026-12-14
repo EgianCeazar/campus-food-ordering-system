@@ -242,7 +242,7 @@ security, and backup and recovery. [web/README.md](web/README.md) maps every pag
 
 ### Security audit
 
-The site was audited with the 17-category [vibe-check](https://github.com/benavlabs/vibe-check) prompt for AI-built apps:
+The site was audited with the 17-category [vibe-check](https://github.com/benavlabs/vibe-check) web security checklist:
 secrets, database access, auth, access control, CSRF, headers, rate limiting, injection, XSS, payments, uploads and more.
 A scripted probe logs in as every role and tries the attacks (158 checks). Results and fixes:
 [security/AUDIT_SUMMARY.md](security/AUDIT_SUMMARY.md). To re-run the probe on a local copy: `node security/probe.mjs`.
