@@ -62,6 +62,17 @@ auth_start('Welcome back', 'Log in to order ahead and track your food.');
   </div>
   <button class="btn btn-block btn-lg" type="submit">Log in</button>
 </form>
+<?php if (is_demo()): ?>
+<div class="demo-logins">
+  <h2>Try a sample account</h2>
+  <p>All use the password <code><?= e(DEMO_PASSWORD) ?></code>. Tap one to fill in the form.</p>
+  <ul>
+    <?php foreach (demo_accounts() as [$label, $name, $mail]): ?>
+      <li><button type="button" class="demo-fill" data-email="<?= e($mail) ?>" data-password="<?= e(DEMO_PASSWORD) ?>"><strong><?= e($name) ?></strong><span><?= e($label) ?></span></button></li>
+    <?php endforeach; ?>
+  </ul>
+</div>
+<?php endif; ?>
 <p class="auth-alt">New here? <a href="<?= e(url('/register.php')) ?>"><strong>Create an account</strong></a></p>
 <div class="demo-note"><?= icon('store', 'icon-sm inline') ?> <strong>Stall owners and cafeteria staff</strong> log in here too. Vendor accounts are created by the cafeteria office.</div>
 <?php auth_end();

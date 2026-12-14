@@ -221,3 +221,24 @@ function not_found(string $message = 'Page not found.'): never
     page_footer();
     exit;
 }
+
+// ---------------------------------------------------------------- public demo
+
+/** True when config.php has 'demo' => true (see docs/DEPLOY.md). */
+function is_demo(): bool
+{
+    return !empty($GLOBALS['CONFIG']['app']['demo']);
+}
+
+/** Sample accounts shown on the login page in demo mode (from campus_food.sql). */
+function demo_accounts(): array
+{
+    return [
+        ['Customer', 'Ana Reyes', 'ana.reyes@email.com'],
+        ['Customer, cash suspended', 'Juan Dela Cruz', 'juan.delacruz@email.com'],
+        ['Stall owner · Night Owl 24/7', 'Marco Garcia', 'marco.garcia@email.com'],
+        ['Stall owner · Kuya Ben\'s Silogan', 'Benjamin Cruz', 'ben.cruz@email.com'],
+        ['Cafeteria admin', 'Elena Navarro', 'admin.elena@email.com'],
+    ];
+}
+const DEMO_PASSWORD = 'Campus@2026';

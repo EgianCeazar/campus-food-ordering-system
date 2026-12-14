@@ -10,6 +10,9 @@ if (!$profile) {
 
 if (is_post()) {
     handle(function () use ($profile) {
+        if (is_demo()) {
+            throw new UserError('Password changes are turned off in the demo, so the sample accounts keep working for everyone.');
+        }
         $current = (string) ($_POST['current'] ?? '');
         $new     = (string) ($_POST['new'] ?? '');
         $confirm = (string) ($_POST['confirm'] ?? '');
@@ -63,6 +66,9 @@ page_header('My account');
 
   <section class="card">
     <h2>Change password</h2>
+    <?php if (is_demo()): ?>
+    <p>Password changes are turned off in this demo, so the sample accounts keep working for everyone.</p>
+    <?php else: ?>
     <form method="post" novalidate>
       <?= csrf_field() ?>
       <div class="field">
@@ -79,6 +85,7 @@ page_header('My account');
       </div>
       <button class="btn" type="submit">Change password</button>
     </form>
+    <?php endif; ?>
   </section>
 </div>
 <?php page_footer();

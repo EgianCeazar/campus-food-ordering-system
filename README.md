@@ -88,6 +88,7 @@ COMP 018 · Database Administration · Final Project · **Group 6**
 
 You need **MySQL 8** and **PHP 8.1 or newer**. Setup takes about 10 minutes the first time.
 The steps are written for **Windows**; macOS and Linux notes are included at each step.
+To put it online as a public demo (banner, sample logins, nightly reset), see [docs/DEPLOY.md](docs/DEPLOY.md).
 
 > [!IMPORTANT]
 > **XAMPP will not work as-is.** XAMPP ships MariaDB, not MySQL, and this database uses MySQL 8 features
@@ -260,7 +261,7 @@ campus-food-ordering-system/
 ├── diagrams/                  ERD and data flow diagrams (Graphviz .dot, .svg, .png)
 ├── Group6_FinalProject_DBA.docx  the written report (Word)
 ├── scripts/                   setup and start scripts (Windows .ps1, macOS/Linux .sh)
-├── docs/screenshots/          images used in this README
+├── docs/                      DEPLOY.md (putting the demo online) and README screenshots
 ├── security/                  security audit: 17 reports, fix plans, summary and a re-runnable probe
 └── web/                       the website (PHP 8, no framework)
     ├── app/                   code the browser can't reach: database, login, layout

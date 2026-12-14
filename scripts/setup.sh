@@ -5,10 +5,12 @@
 #   ./scripts/setup.sh                 # asks for the MySQL root password
 #   ./scripts/setup.sh --no-password   # root has no password
 #   PORT=3307 ./scripts/setup.sh       # MySQL on another port
+#   sudo DB_HOST=localhost ./scripts/setup.sh --no-password   # Ubuntu server (root via socket)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 PORT="${PORT:-3306}"
+DB_HOST="${DB_HOST:-127.0.0.1}"   # use DB_HOST=localhost for the socket (Ubuntu: sudo, no password)
 DB_USER="${DB_USER:-root}"
 ASK="-p"
 [ "${1:-}" = "--no-password" ] && ASK=""
@@ -28,7 +30,7 @@ echo "Creating the campus_food database (about 10 seconds)..."
   printf "ALTER USER 'app_report'@'localhost' IDENTIFIED BY '%s';\n" "$PW_REPORT"
   printf "ALTER USER 'dba_admin'@'localhost' IDENTIFIED BY '%s';\n" "$PW_ADMIN"
   printf "ALTER USER 'dba_backup'@'localhost' IDENTIFIED BY '%s';\n" "$PW_BACKUP"; } |
-  mysql -h 127.0.0.1 -P "$PORT" -u "$DB_USER" $ASK --default-character-set=utf8mb4
+  mysql -h "$DB_HOST" -P "$PORT" -u "$DB_USER" $ASK --default-character-set=utf8mb4
 
 [ -f web/config.php ] && cp web/config.php web/config.php.bak
 sed -e "s/'port'[[:space:]]*=>[[:space:]]*[0-9]*/'port'     => $PORT/" \

@@ -772,3 +772,15 @@ td .cash-input { width: 96px !important; }
 .dish:hover .dish-img img.photo, .item:hover .item-media img.photo { transform: scale(1.05); }
 .m-search input { min-height: 44px; border-radius: 999px; background: var(--surface); border-color: transparent; }
 .m-search input:focus { background: var(--white); }
+
+/* ---------- public demo mode ---------- */
+.demo-banner { background: #fff4d6; color: #5c4200; border-bottom: 1px solid #f0dca0; padding: 8px 16px; font-size: 13px; line-height: 1.45; text-align: center; }
+.demo-banner strong { color: #3d2c00; }
+.demo-logins { margin-top: 24px; padding: 16px; border: 1px dashed var(--brand-tint-2); border-radius: var(--radius-sm); background: var(--brand-tint); }
+.demo-logins h2 { font-size: 15px; margin: 0 0 4px; }
+.demo-logins p { font-size: 13px; margin: 0 0 10px; color: var(--ink); }
+.demo-logins code { background: #fff; padding: 1px 6px; border-radius: 6px; }
+.demo-logins ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.demo-fill { width: 100%; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
+.demo-fill:hover, .demo-fill:focus-visible { border-color: var(--brand); }
+.demo-fill span { color: #6b6b76; font-size: 12px; text-align: right; }

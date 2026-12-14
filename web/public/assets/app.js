@@ -110,3 +110,17 @@
     if (sec) { io.observe(sec); }
   });
 })();
+
+// Demo mode: the sample-account buttons on the login page fill in the form.
+(function () {
+  var email = document.getElementById('email');
+  var password = document.getElementById('password');
+  if (!email || !password) { return; }
+  document.querySelectorAll('.demo-fill').forEach(function (b) {
+    b.addEventListener('click', function () {
+      email.value = b.getAttribute('data-email');
+      password.value = b.getAttribute('data-password');
+      password.focus();
+    });
+  });
+})();

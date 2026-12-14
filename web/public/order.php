@@ -58,6 +58,9 @@ if (is_post() && $isOwner) {
 function save_receipt_upload(): ?string
 {
     global $CONFIG;
+    if (is_demo()) {
+        return null;   // demo: never store visitors' images (other visitors would see them)
+    }
     $f = $_FILES['receipt'] ?? null;
     if (!$f || ($f['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
         return null;
@@ -183,10 +186,12 @@ page_header('Order #' . $id, ['poll' => '/api/status.php?order=' . $id, 'poll_ev
                 <input type="tel" id="payer_mobile" name="payer_mobile" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx" required>
               </div>
             </div>
+            <?php if (!is_demo()): ?>
             <div class="field">
               <label for="receipt">Receipt screenshot <span class="hint">optional · JPG, PNG or WebP up to 3 MB</span></label>
               <input type="file" id="receipt" name="receipt" accept="image/jpeg,image/png,image/webp">
             </div>
+            <?php endif; ?>
             <button class="btn btn-blue btn-lg btn-block" type="submit"><?= icon('check') ?>I have paid · send details</button>
             <p class="fine">Unpaid orders are cancelled automatically after 15 minutes.</p>
           </form>
