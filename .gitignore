@@ -1,0 +1,13 @@
+# local settings and secrets
+web/config.php
+.claude/
+
+# uploaded GCash receipts (keep the folder only)
+web/storage/receipts/*
+!web/storage/receipts/.gitkeep
+
+# OS / editor clutter
+Thumbs.db
+.DS_Store
+*.log
+~$*
