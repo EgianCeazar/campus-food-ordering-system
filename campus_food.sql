@@ -1342,7 +1342,9 @@ CREATE EVENT ev_daily_stock_reset
 
 -- ---------------------------------------------------------------------
 -- 7. DATABASE ACCOUNTS (least privilege)
---    Change these passwords before deploying anywhere but a laptop.
+--    These demo passwords are public (the file is on GitHub). scripts/setup.ps1
+--    and scripts/setup.sh replace all four with random ones; if you load this
+--    file by hand, change them with ALTER USER before using the site.
 -- ---------------------------------------------------------------------
 DROP USER IF EXISTS 'app_web'@'localhost', 'app_report'@'localhost',
                     'dba_admin'@'localhost', 'dba_backup'@'localhost';

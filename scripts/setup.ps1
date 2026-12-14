@@ -6,8 +6,10 @@
   1. Finds mysql.exe (PATH, MySQL Installer folder or Laragon).
   2. Runs campus_food.sql as root. WARNING: this drops and recreates the
      campus_food database, so any orders you made are lost.
-  3. Gives the web account (app_web) a new random password.
-  4. Writes web/config.php with that password (an old one is kept as config.php.bak).
+  3. Gives all four MySQL accounts (app_web, app_report, dba_admin, dba_backup)
+     new random passwords, replacing the demo passwords printed in campus_food.sql.
+  4. Writes web/config.php with the app_web password (an old one is kept as
+     config.php.bak) and the other three to db-accounts.local.txt (git ignores it).
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
@@ -50,19 +52,25 @@ if (-not $mysql) {
 }
 Write-Host "Using $mysql"
 
-# A random password for app_web: letters and digits plus fixed symbols, so it
-# also passes MySQL's validate_password policy if that plugin is on.
-$chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'
-$bytes = New-Object byte[] 18
-[System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
-$pw = 'Cf#' + (-join ($bytes | ForEach-Object { $chars[$_ % $chars.Length] })) + '9a'
+# Random passwords: letters and digits plus fixed symbols, so they also pass
+# MySQL's validate_password policy if that plugin is on. campus_food.sql creates
+# the accounts with demo passwords that are public on GitHub; replace them all.
+function New-Password {
+    $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'
+    $bytes = New-Object byte[] 18
+    [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+    'Cf#' + (-join ($bytes | ForEach-Object { $chars[$_ % $chars.Length] })) + '9a'
+}
+$accounts = [ordered]@{ app_web = New-Password; app_report = New-Password; dba_admin = New-Password; dba_backup = New-Password }
+$pw = $accounts.app_web
 
 # campus_food.sql followed by the password change, fed to mysql as one file.
 # (PowerShell has no "<" redirection, and piping text would damage UTF-8.)
 $tmp = Join-Path $env:TEMP ("campus_food_setup_{0}.sql" -f [guid]::NewGuid())
 try {
     $sql = [IO.File]::ReadAllBytes((Join-Path $root 'campus_food.sql'))
-    $tail = [Text.Encoding]::UTF8.GetBytes("`nALTER USER 'app_web'@'localhost' IDENTIFIED BY '$pw';`n")
+    $alter = ($accounts.Keys | ForEach-Object { "ALTER USER '$_'@'localhost' IDENTIFIED BY '$($accounts[$_])';" }) -join "`n"
+    $tail = [Text.Encoding]::UTF8.GetBytes("`n$alter`n")
     [IO.File]::WriteAllBytes($tmp, [byte[]]($sql + $tail))
 
     $mysqlArgs = @('-h', '127.0.0.1', '-P', "$Port", '-u', $User, '--default-character-set=utf8mb4')
@@ -88,6 +96,12 @@ $text = $text -replace "'port'\s*=>\s*\d+", "'port'     => $Port"
 $text = $text.Replace("'password' => 'CHANGE_ME'", "'password' => '$pw'")
 [IO.File]::WriteAllText($config, $text, (New-Object Text.UTF8Encoding $false))
 
+# The other three accounts are for the DBA demos (reports, backups, admin work).
+$lines = @('# MySQL account passwords made by scripts/setup.ps1. Keep this file private.')
+$lines += $accounts.Keys | Where-Object { $_ -ne 'app_web' } | ForEach-Object { "$_@localhost  $($accounts[$_])" }
+[IO.File]::WriteAllLines((Join-Path $root 'db-accounts.local.txt'), $lines)
+
 Write-Host ''
 Write-Host 'Done. The database is ready and web\config.php is written.' -ForegroundColor Green
+Write-Host 'Passwords for app_report, dba_admin and dba_backup are in db-accounts.local.txt.'
 Write-Host 'Start the site with:  powershell -ExecutionPolicy Bypass -File scripts\start.ps1'

@@ -27,6 +27,7 @@ COMP 018 · Database Administration · Final Project · **Group 6**
 - [Sample accounts](#sample-accounts)
 - [Five-minute demo](#five-minute-demo)
 - [How it works](#how-it-works)
+- [Security audit](#security-audit)
 - [Project files](#project-files)
 - [Troubleshooting](#troubleshooting)
 - [Credits](#credits)
@@ -184,7 +185,8 @@ If you would rather do every step yourself, or you use Apache:
 4. **Enable PHP extensions:** in `php.ini` (find it with `php --ini`; if there is none, copy `php.ini-development` to `php.ini`)
    set `extension_dir` to the full path of PHP's `ext` folder and uncomment `extension=pdo_mysql`,
    `extension=mbstring` and `extension=fileinfo`.
-5. **Run:** `php -S localhost:8000 -t web/public`, then open <http://localhost:8000>.
+5. **Run:** `php -S localhost:8000 -t web/public web/router.php`, then open <http://localhost:8000>.
+   The router adds the security headers to CSS, JS and photos and returns a real 404 for unknown addresses.
    **Apache / Laragon:** point the document root at `web/public`. Only `public/` may be reachable from the web,
    never `app/`, `storage/` or `config.php`.
 
@@ -238,6 +240,13 @@ Browser ──► PHP pages (web/public) ──► MySQL account app_web ──�
 The [report](Group6_FinalProject_DBA.pdf) explains the design in full: the ERD, data flow diagrams, normalization,
 security, and backup and recovery. [web/README.md](web/README.md) maps every page to the procedures and views it uses.
 
+### Security audit
+
+The site was audited with the 17-category [vibe-check](https://github.com/benavlabs/vibe-check) prompt for AI-built apps:
+secrets, database access, auth, access control, CSRF, headers, rate limiting, injection, XSS, payments, uploads and more.
+A scripted probe logs in as every role and tries the attacks (158 checks). Results and fixes:
+[security/AUDIT_SUMMARY.md](security/AUDIT_SUMMARY.md). To re-run the probe on a local copy: `node security/probe.mjs`.
+
 ---
 
 ## Project files
@@ -252,10 +261,12 @@ campus-food-ordering-system/
 ├── Group6_FinalProject_DBA.*  the written report (.pdf and .docx)
 ├── scripts/                   setup and start scripts (Windows .ps1, macOS/Linux .sh)
 ├── docs/screenshots/          images used in this README
+├── security/                  security audit: 17 reports, fix plans, summary and a re-runnable probe
 └── web/                       the website (PHP 8, no framework)
     ├── app/                   code the browser can't reach: database, login, layout
     ├── public/                the only folder served to the browser
     ├── config.sample.php      copy to config.php (the setup script does this)
+    ├── router.php             makes `php -S` send real 404s and security headers
     ├── README.md              technical reference for the web app
     ├── DESIGN.md              design notes: what was borrowed from foodpanda, GrabFood and campus apps
     └── PHOTO_CREDITS.md       sources of the menu photos

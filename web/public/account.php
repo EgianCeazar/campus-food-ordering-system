@@ -13,7 +13,11 @@ if (is_post()) {
         $current = (string) ($_POST['current'] ?? '');
         $new     = (string) ($_POST['new'] ?? '');
         $confirm = (string) ($_POST['confirm'] ?? '');
+        if ($wait = throttle_wait('password', (string) user_id())) {
+            throw new UserError(throttle_message($wait));
+        }
         if (check_credentials($profile['email'], $current) === null) {
+            throttle_hit('password', (string) user_id());
             throw new UserError('Your current password is wrong.');
         }
         if (strlen($new) < 8 || !preg_match('/[A-Za-z]/', $new) || !preg_match('/\d/', $new)) {

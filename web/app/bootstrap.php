@@ -22,16 +22,33 @@ date_default_timezone_set($CONFIG['app']['timezone'] ?? 'Asia/Manila');
 error_reporting(E_ALL);
 ini_set('display_errors', !empty($CONFIG['app']['debug']) ? '1' : '0');
 
+require_once APP_DIR . '/headers.php';
 require APP_DIR . '/db.php';
 require APP_DIR . '/helpers.php';
 require APP_DIR . '/ui.php';
 require APP_DIR . '/auth.php';
+require APP_DIR . '/throttle.php';
 
-// Security headers (no inline scripts are used, so the CSP can be strict).
-header('X-Content-Type-Options: nosniff');
-header('X-Frame-Options: DENY');
-header('Referrer-Policy: same-origin');
-header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'self'; frame-ancestors 'none'");
+send_security_headers(!empty($CONFIG['app']['https']));
+
+// Last line of defence: anything not caught by a page becomes a plain error
+// page. Details go to the server log only (shown on screen only in debug mode).
+set_exception_handler(function (Throwable $e): void {
+    global $CONFIG;
+    error_log('Unhandled ' . get_class($e) . ': ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+    if (!headers_sent()) {
+        http_response_code(500);
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+    $msg = $e instanceof UserError ? $e->getMessage() : 'Something went wrong on our side. Please try again.';
+    if (!empty($CONFIG['app']['debug'])) {
+        $msg = get_class($e) . ': ' . $e->getMessage() . ' (' . basename($e->getFile()) . ':' . $e->getLine() . ')';
+    }
+    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Error · Campus Food</title>'
+       . '<link rel="stylesheet" href="' . htmlspecialchars(url('/assets/style.css')) . '"></head><body>'
+       . '<section class="empty"><h1>Sorry, something broke</h1><p>' . htmlspecialchars($msg) . '</p>'
+       . '<p><a class="btn" href="' . htmlspecialchars(url('/')) . '">Back to home</a></p></section></body></html>';
+});
 
 // Sessions: HttpOnly + SameSite cookies, strict mode.
 session_name('campusfood');

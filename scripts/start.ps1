@@ -69,4 +69,4 @@ Write-Host "Campus Food is running at http://localhost:$Port  (Ctrl+C to stop)" 
 if (-not $NoBrowser) {
     Start-Job -ScriptBlock { param($u) Start-Sleep -Seconds 1; Start-Process $u } -ArgumentList "http://localhost:$Port" | Out-Null
 }
-& $php @phpArgs -S "localhost:$Port" -t (Join-Path $root 'web\public')
+& $php @phpArgs -S "localhost:$Port" -t (Join-Path $root 'web\public') (Join-Path $root 'web\router.php')

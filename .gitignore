@@ -12,3 +12,9 @@ Thumbs.db
 .DS_Store
 *.log
 ~$*
+
+# rotated MySQL passwords written by scripts/setup.*
+db-accounts.local.txt
+
+# rate-limit counters (see web/app/throttle.php)
+web/storage/throttle/

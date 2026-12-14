@@ -43,10 +43,13 @@ for people, and the site shows that message as it is (`app/db.php`).
 ```
 web/
 ├── config.sample.php      copy to config.php (private, not committed)
+├── router.php             router for `php -S` (404s, headers on static files)
 ├── app/                   not web-accessible
 │   ├── bootstrap.php      settings, security headers, session, CSRF check
 │   ├── db.php             PDO connection + db_call() for stored procedures
 │   ├── auth.php           login, roles, brute-force brake
+│   ├── throttle.php       server-side rate limits (login, sign-up, password change)
+│   ├── headers.php        security headers (CSP etc.), shared with router.php
 │   ├── helpers.php        escaping, URLs, flash messages, formatting
 │   ├── ui.php             icons, food drawings, stall cards, cart lines, order tracker
 │   ├── vendor.php         order actions + order ticket (vendor and admin queues)
@@ -69,7 +72,9 @@ The look is explained in DESIGN.md: which ideas came from foodpanda, GrabFood an
 
 - **Least privilege:** the site's database account cannot read or change tables directly.
 - **Passwords** are bcrypt-hashed by PHP (`password_hash`). Only the 60-character hash is stored.
-  Unknown emails take as long to check as real ones, and 5 failed logins lock the form for 5 minutes.
+  Unknown emails take as long to check as real ones. Failed logins are counted on the server
+  (`app/throttle.php`): 10 per account or 30 per IP in 15 minutes give HTTP 429, as do more than
+  5 sign-ups per IP per hour. The counters don't depend on the session, so clearing cookies doesn't reset them.
 - **Sessions:** HttpOnly, SameSite=Lax cookies, a new ID at login, and a 2-hour idle timeout.
   Set `'https' => true` in `config.php` when serving over HTTPS.
 - **CSRF token** on every form, and logging out is a POST.

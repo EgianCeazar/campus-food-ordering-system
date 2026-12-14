@@ -35,12 +35,19 @@ if (is_post()) {
         $errors[] = 'The two passwords do not match.';
     }
 
+    $wait = throttle_wait('register_ip', client_ip());
+    if (!$errors && $wait) {
+        http_response_code(429);
+        $errors[] = throttle_message($wait);
+    }
+
     if (!$errors) {
         try {
             $res = db_call('sp_register_user', [
                 $form['student_no'], $form['full_name'], $form['email'], $form['mobile_no'],
                 password_hash($password, PASSWORD_DEFAULT),
             ], ['user_id']);
+            throttle_hit('register_ip', client_ip());
             $row = check_credentials($form['email'], $password);
             if ($row) {
                 login_user($row);

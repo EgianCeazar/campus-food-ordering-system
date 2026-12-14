@@ -12,4 +12,4 @@ for ext in pdo_mysql mbstring fileinfo; do
 done
 
 echo "Campus Food is running at http://localhost:$PORT  (Ctrl+C to stop)"
-php -d upload_max_filesize=4M -d post_max_size=8M -S "localhost:$PORT" -t web/public
+php -d upload_max_filesize=4M -d post_max_size=8M -S "localhost:$PORT" -t web/public web/router.php

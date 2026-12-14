@@ -86,20 +86,24 @@ function logout_user(): void
     session_destroy();
 }
 
-/** Simple brute-force brake: 5 failed logins lock the form for 5 minutes. */
-function login_locked(): int
+/**
+ * Brute-force brake (see throttle.php): seconds until this email or this IP
+ * may try to log in again. Counted on the server, not in the session.
+ */
+function login_locked(string $email): int
 {
-    $until = $_SESSION['login_lock_until'] ?? 0;
-    return max(0, $until - time());
+    return max(throttle_wait('login_email', $email), throttle_wait('login_ip', client_ip()));
 }
 
-function login_failed(): void
+function login_failed(string $email): void
 {
-    $_SESSION['login_fails'] = ($_SESSION['login_fails'] ?? 0) + 1;
-    if ($_SESSION['login_fails'] >= 5) {
-        $_SESSION['login_lock_until'] = time() + 300;
-        $_SESSION['login_fails'] = 0;
-    }
+    throttle_hit('login_email', $email);
+    throttle_hit('login_ip', client_ip());
+}
+
+function login_succeeded(string $email): void
+{
+    throttle_clear('login_email', $email);
 }
 
 /** Cart item count for the header badge (customers only). */

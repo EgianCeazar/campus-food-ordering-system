@@ -10,15 +10,16 @@ if (is_post()) {
     $email = post_str('email', 100);
     $password = (string) ($_POST['password'] ?? '');
 
-    if ($wait = login_locked()) {
-        flash('error', 'Too many failed attempts. Try again in ' . ceil($wait / 60) . ' minute(s).');
+    if ($email !== '' && ($wait = login_locked($email))) {
+        http_response_code(429);
+        flash('error', throttle_message($wait));
     } elseif ($email === '' || $password === '') {
         flash('error', 'Enter your email and password.');
     } else {
         try {
             $row = check_credentials($email, $password);
             if ($row === null) {
-                login_failed();
+                login_failed($email);
                 flash('error', 'Wrong email or password.');
             } elseif ((int) $row['is_active'] !== 1) {
                 flash('error', 'This account is disabled. Please contact the cafeteria office.');
@@ -27,7 +28,7 @@ if (is_post()) {
                 if (password_needs_rehash($row['password_hash'], PASSWORD_DEFAULT)) {
                     db_call('sp_change_password', [(int) $row['user_id'], password_hash($password, PASSWORD_DEFAULT)]);
                 }
-                unset($_SESSION['login_fails'], $_SESSION['login_lock_until']);
+                login_succeeded($email);
                 login_user($row);
                 $next = $_SESSION['after_login'] ?? null;
                 unset($_SESSION['after_login']);
