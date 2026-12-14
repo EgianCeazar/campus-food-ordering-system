@@ -237,7 +237,7 @@ Browser ──► PHP pages (web/public) ──► MySQL account app_web ──�
 - **Same-day ordering in Philippine time (UTC+8):** pickup slots are at least 10 minutes ahead and before
   closing. Unpaid GCash orders cancel themselves after 15 minutes, and servings reset at 5 AM.
 
-The [report](Group6_FinalProject_DBA.pdf) explains the design in full: the ERD, data flow diagrams, normalization,
+The [report](Group6_FinalProject_DBA.docx) explains the design in full: the ERD, data flow diagrams, normalization,
 security, and backup and recovery. [web/README.md](web/README.md) maps every page to the procedures and views it uses.
 
 ### Security audit
@@ -258,7 +258,7 @@ campus-food-ordering-system/
 ├── concurrency_demo.sql       two-session demo: two students, one last serving
 ├── new_menu_items.csv         sample file for the bulk menu import
 ├── diagrams/                  ERD and data flow diagrams (Graphviz .dot, .svg, .png)
-├── Group6_FinalProject_DBA.*  the written report (.pdf and .docx)
+├── Group6_FinalProject_DBA.docx  the written report (Word)
 ├── scripts/                   setup and start scripts (Windows .ps1, macOS/Linux .sh)
 ├── docs/screenshots/          images used in this README
 ├── security/                  security audit: 17 reports, fix plans, summary and a re-runnable probe
