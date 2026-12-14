@@ -1,5 +1,6 @@
 # local settings and secrets
 web/config.php
+web/config.php.bak
 .claude/
 
 # uploaded GCash receipts (keep the folder only)

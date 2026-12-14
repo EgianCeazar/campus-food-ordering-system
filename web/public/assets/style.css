@@ -696,7 +696,7 @@ tfoot td { font-weight: 700; background: #fafafb; border-top: 1px solid var(--li
   h1 { font-size: 25px; }
   .header-row { gap: 10px; }
   .header-search, .brand-sub, .header-actions .hide-m { display: none; }
-  .mobile-search { display: block; padding: 2px 0 12px; }
+  .mobile-search { display: block; padding-top: 2px; padding-bottom: 12px; }
   .page { padding-top: 18px; }
   .has-tabbar .page { padding-bottom: 110px; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
@@ -770,3 +770,5 @@ td .cash-input { width: 96px !important; }
 .stall-card.closed .cover-photo { filter: grayscale(.85); opacity: .65; }
 .dish-img img.photo, .item-media img.photo { transition: transform .35s; }
 .dish:hover .dish-img img.photo, .item:hover .item-media img.photo { transform: scale(1.05); }
+.m-search input { min-height: 44px; border-radius: 999px; background: var(--surface); border-color: transparent; }
+.m-search input:focus { background: var(--white); }
