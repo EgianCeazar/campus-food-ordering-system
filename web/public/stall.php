@@ -49,10 +49,14 @@ page_header($stall['stall_name']);
   <a href="<?= e(url('/index.php')) ?>">Home</a><?= icon('right') ?><span><?= e($stall['stall_name']) ?></span>
 </nav>
 
-<div class="stall-hero tint-<?= cat_slug($sum['main']) ?>" aria-hidden="true">
-  <?= food_art($cats[2] ?? $sum['second'], 'art a3') ?>
-  <?= food_art($sum['second'], 'art a2') ?>
-  <?= food_art($sum['main'], 'art') ?>
+<div class="stall-hero tint-<?= cat_slug($sum['main']) ?><?= !empty($sum['photo']) ? ' has-photo' : '' ?>" aria-hidden="true">
+  <?php if (!empty($sum['photo'])): ?>
+    <img class="cover-photo" src="<?= e($sum['photo']) ?>" alt="">
+  <?php else: ?>
+    <?= food_art($cats[2] ?? $sum['second'], 'art a3') ?>
+    <?= food_art($sum['second'], 'art a2') ?>
+    <?= food_art($sum['main'], 'art') ?>
+  <?php endif; ?>
 </div>
 
 <div class="stall-head">

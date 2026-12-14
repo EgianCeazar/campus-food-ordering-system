@@ -1478,34 +1478,34 @@ INSERT INTO menu_items (item_id, vendor_id, category_id, item_name, description,
 ( 3, 1, 1, 'Tocilog',                  'Pork tocino, garlic rice and egg',              75.00,  40,  40, 'uploads/menu/tocilog.jpg'),
 ( 4, 1, 1, 'Hotsilog',                 'Hotdog, garlic rice and egg',                   60.00,  50,  50, 'uploads/menu/hotsilog.jpg'),
 ( 5, 1, 1, 'Bangsilog',                'Fried bangus, garlic rice and egg',             90.00,  25,  25, 'uploads/menu/bangsilog.jpg'),
-( 6, 1, 2, 'Extra Rice',               'One cup of steamed rice',                       15.00, 100, 100, NULL),
+( 6, 1, 2, 'Extra Rice',               'One cup of steamed rice',                       15.00, 100, 100, 'uploads/menu/extra-rice.jpg'),
 ( 7, 2, 2, 'Chicken Adobo',            'Chicken adobo with rice',                       80.00,  40,  40, 'uploads/menu/adobo.jpg'),
 ( 8, 2, 2, 'Pork Sinigang',            'Sour tamarind pork soup with rice',             95.00,  30,  30, 'uploads/menu/sinigang.jpg'),
-( 9, 2, 2, 'Pinakbet with Rice',       'Mixed vegetables in shrimp paste with rice',    70.00,  25,  25, NULL),
+( 9, 2, 2, 'Pinakbet with Rice',       'Mixed vegetables in shrimp paste with rice',    70.00,  25,  25, 'uploads/menu/pinakbet.jpg'),
 (10, 2, 2, 'Beef Caldereta',           'Beef stew in tomato sauce with rice',          110.00,  25,  25, 'uploads/menu/caldereta.jpg'),
-(11, 2, 2, 'Fried Chicken with Rice',  'One piece fried chicken with rice',             85.00,  40,  40, NULL),
-(12, 2, 2, 'Ginisang Monggo with Rice','Mung bean stew with rice',                      60.00,  30,  30, NULL),
+(11, 2, 2, 'Fried Chicken with Rice',  'One piece fried chicken with rice',             85.00,  40,  40, 'uploads/menu/fried-chicken.jpg'),
+(12, 2, 2, 'Ginisang Monggo with Rice','Mung bean stew with rice',                      60.00,  30,  30, 'uploads/menu/monggo.jpg'),
 (13, 3, 3, 'Pancit Canton',            'Stir-fried egg noodles with vegetables',        55.00,  40,  40, 'uploads/menu/canton.jpg'),
-(14, 3, 3, 'Pancit Bihon',             'Stir-fried rice noodles with vegetables',       50.00,  40,  40, NULL),
-(15, 3, 3, 'Spaghetti',                'Sweet-style spaghetti with hotdog',             55.00,  40,  40, NULL),
-(16, 3, 3, 'Palabok',                  'Rice noodles with shrimp sauce and egg',        65.00,  30,  30, NULL),
-(17, 3, 3, 'Lomi',                     'Thick egg noodle soup',                         70.00,  25,  25, NULL),
-(18, 4, 5, 'Iced Coffee',              'Sweetened iced coffee, 16 oz',                  45.00,  60,  60, NULL),
-(19, 4, 5, 'Sago''t Gulaman',          'Brown sugar drink with sago and gulaman',       25.00,  80,  80, NULL),
-(20, 4, 5, 'Bottled Water',            '500 mL bottled water',                          20.00, 100, 100, NULL),
-(21, 4, 4, 'Turon',                    'Banana spring roll with caramel',               20.00,  60,  60, NULL),
-(22, 4, 4, 'Banana Cue',               'Caramelized fried banana on a stick',           20.00,  60,  60, NULL),
-(23, 4, 4, 'Cheese Sticks',            'Fried cheese sticks, 5 pieces',                 30.00,  50,  50, NULL),
-(24, 4, 4, 'Fishball (10 pcs)',        'Fishballs with sweet or spicy sauce',           20.00,  80,  80, NULL),
+(14, 3, 3, 'Pancit Bihon',             'Stir-fried rice noodles with vegetables',       50.00,  40,  40, 'uploads/menu/bihon.jpg'),
+(15, 3, 3, 'Spaghetti',                'Sweet-style spaghetti with hotdog',             55.00,  40,  40, 'uploads/menu/spaghetti.jpg'),
+(16, 3, 3, 'Palabok',                  'Rice noodles with shrimp sauce and egg',        65.00,  30,  30, 'uploads/menu/palabok.jpg'),
+(17, 3, 3, 'Lomi',                     'Thick egg noodle soup',                         70.00,  25,  25, 'uploads/menu/lomi.jpg'),
+(18, 4, 5, 'Iced Coffee',              'Sweetened iced coffee, 16 oz',                  45.00,  60,  60, 'uploads/menu/iced-coffee.jpg'),
+(19, 4, 5, 'Sago''t Gulaman',          'Brown sugar drink with sago and gulaman',       25.00,  80,  80, 'uploads/menu/sago-gulaman.jpg'),
+(20, 4, 5, 'Bottled Water',            '500 mL bottled water',                          20.00, 100, 100, 'uploads/menu/water.jpg'),
+(21, 4, 4, 'Turon',                    'Banana spring roll with caramel',               20.00,  60,  60, 'uploads/menu/turon.jpg'),
+(22, 4, 4, 'Banana Cue',               'Caramelized fried banana on a stick',           20.00,  60,  60, 'uploads/menu/banana-cue.jpg'),
+(23, 4, 4, 'Cheese Sticks',            'Fried cheese sticks, 5 pieces',                 30.00,  50,  50, 'uploads/menu/cheese-sticks.jpg'),
+(24, 4, 4, 'Fishball (10 pcs)',        'Fishballs with sweet or spicy sauce',           20.00,  80,  80, 'uploads/menu/fishball.jpg'),
 (25, 5, 6, 'Halo-Halo Special',        'Shaved ice, ube, leche flan and sweet beans',   85.00,  30,  30, 'uploads/menu/halohalo.jpg'),
-(26, 5, 6, 'Mais con Yelo',            'Shaved ice with sweet corn and milk',           50.00,  30,  30, NULL),
-(27, 5, 6, 'Leche Flan',               'Caramel custard slice',                         40.00,  25,  25, NULL),
-(28, 5, 6, 'Buko Pandan',              'Young coconut and pandan jelly dessert',        45.00,  25,  25, NULL),
-(29, 6, 4, 'Pork Siopao',              'Steamed bun with pork asado filling',           35.00,  30,  30, NULL),
-(30, 6, 3, 'Instant Noodles Cup',      'Cup noodles with hot water',                    40.00,  40,  40, NULL),
-(31, 6, 4, 'Ham & Cheese Sandwich',    'Toasted ham and cheese sandwich',               45.00,  25,  25, NULL),
-(32, 6, 5, 'Canned Coffee',            'Chilled canned coffee',                         45.00,  40,  40, NULL),
-(33, 6, 4, 'Chocolate Bar',            'Milk chocolate bar',                            30.00,  50,  50, NULL);
+(26, 5, 6, 'Mais con Yelo',            'Shaved ice with sweet corn and milk',           50.00,  30,  30, 'uploads/menu/mais-con-yelo.jpg'),
+(27, 5, 6, 'Leche Flan',               'Caramel custard slice',                         40.00,  25,  25, 'uploads/menu/leche-flan.jpg'),
+(28, 5, 6, 'Buko Pandan',              'Young coconut and pandan jelly dessert',        45.00,  25,  25, 'uploads/menu/buko-pandan.jpg'),
+(29, 6, 4, 'Pork Siopao',              'Steamed bun with pork asado filling',           35.00,  30,  30, 'uploads/menu/siopao.jpg'),
+(30, 6, 3, 'Instant Noodles Cup',      'Cup noodles with hot water',                    40.00,  40,  40, 'uploads/menu/cup-noodles.jpg'),
+(31, 6, 4, 'Ham & Cheese Sandwich',    'Toasted ham and cheese sandwich',               45.00,  25,  25, 'uploads/menu/ham-cheese.jpg'),
+(32, 6, 5, 'Canned Coffee',            'Chilled canned coffee',                         45.00,  40,  40, 'uploads/menu/canned-coffee.jpg'),
+(33, 6, 4, 'Chocolate Bar',            'Milk chocolate bar',                            30.00,  50,  50, 'uploads/menu/chocolate-bar.jpg');
 
 -- 8.5 Order history (last 45 days) made by two temporary generator
 --     procedures, which are dropped afterwards. History orders are all
@@ -1662,8 +1662,8 @@ INSERT INTO users (user_id, student_no, full_name, email, mobile_no, password_ha
 (49, '2026-00149-MN-0', 'Mika Salonga',     'mika.salonga@email.com',     '09181000049', @pw, 'customer', NOW() - INTERVAL 1 DAY),
 (50, '2026-00150-MN-0', 'Noel Abad',        'noel.abad@email.com',        '09181000050', @pw, 'customer', NOW() - INTERVAL 3 HOUR);
 
-INSERT INTO menu_items (item_id, vendor_id, category_id, item_name, description, price, daily_servings, stock_qty) VALUES
-(34, 2, 6, 'Champorado', 'Chocolate rice porridge (new this week)', 45.00, 20, 20);
+INSERT INTO menu_items (item_id, vendor_id, category_id, item_name, description, price, daily_servings, stock_qty, image_path) VALUES
+(34, 2, 6, 'Champorado', 'Chocolate rice porridge (new this week)', 45.00, 20, 20, 'uploads/menu/champorado.jpg');
 
 -- 8.7 A few carts in progress
 INSERT INTO cart_items (user_id, item_id, quantity) VALUES

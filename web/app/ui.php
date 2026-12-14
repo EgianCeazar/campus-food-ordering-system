@@ -203,6 +203,12 @@ function stall_summaries(): array
         $out[$v]['cats'][] = $r['category_name'];
         $out[$v]['min'] = min($out[$v]['min'] ?? PHP_FLOAT_MAX, (float) $r['min_price']);
     }
+    foreach (db_rows('SELECT vendor_id, image_path FROM vw_vendor_menu WHERE is_available = 1 AND image_path IS NOT NULL ORDER BY vendor_id, item_id') as $r) {
+        $v = (int) $r['vendor_id'];
+        if (isset($out[$v]) && !isset($out[$v]['photo']) && photo_url($r['image_path'])) {
+            $out[$v]['photo'] = photo_url($r['image_path']);
+        }
+    }
     foreach ($out as &$s) {
         $s['main'] = $s['cats'][0];
         $s['second'] = $s['cats'][1] ?? $s['cats'][0];
@@ -210,9 +216,22 @@ function stall_summaries(): array
     return $cache = $out;
 }
 
+/** Public URL of a menu photo, or null when the file is not there. */
+function photo_url(?string $path): ?string
+{
+    return ($path && !str_contains($path, '..') && is_file(PUBLIC_DIR . '/' . $path)) ? url($path) : null;
+}
+
+/** item_id => image_path for every menu item (one query per request). */
+function menu_photos(): array
+{
+    static $map = null;
+    return $map ??= array_column(db_rows('SELECT item_id, image_path FROM vw_vendor_menu WHERE image_path IS NOT NULL'), 'image_path', 'item_id');
+}
+
 function stall_summary(int $vendorId): array
 {
-    return stall_summaries()[$vendorId] ?? ['cats' => [], 'min' => 0, 'main' => 'Other', 'second' => 'Other'];
+    return stall_summaries()[$vendorId] ?? ['cats' => [], 'min' => 0, 'main' => 'Other', 'second' => 'Other', 'photo' => null];
 }
 
 /** "Open · until 7:00 PM", "Opens 7:00 AM", "Closed today". */
@@ -244,9 +263,9 @@ function stall_card(array $s): string
     $open = (bool) $s['is_open_now'];
     $pickup = earliest_pickup($s);
     $html = '<a class="stall-card' . ($open ? '' : ' closed') . '" href="' . e(url('/stall.php', ['id' => $s['vendor_id']])) . '">'
-        . '<div class="stall-cover tint-' . cat_slug($sum['main']) . '">'
+        . '<div class="stall-cover tint-' . cat_slug($sum['main']) . (!empty($sum['photo']) ? ' has-photo' : '') . '">'
         . '<span class="pill' . ($open ? '' : ' off') . '"><span class="dot"></span>' . e(open_label($s)) . '</span>'
-        . food_art($sum['second'], 'art-2') . food_art($sum['main'])
+        . (!empty($sum['photo']) ? '<img class="cover-photo" src="' . e($sum['photo']) . '" alt="" loading="lazy">' : food_art($sum['second'], 'art-2') . food_art($sum['main']))
         . '<span class="loc">' . icon('pin') . e($s['location']) . '</span>'
         . '</div><div class="stall-info"><h3>' . e($s['stall_name']) . '</h3>'
         . '<div class="meta"><span>' . e(implode(', ', array_slice($sum['cats'], 0, 2)) ?: 'Menu coming soon') . '</span>'
@@ -350,7 +369,7 @@ function cart_line(array $l, string $category, string $back, bool $removeLink = 
         . '<input type="hidden" name="qty" value="' . $q . '"><input type="hidden" name="back" value="' . e($back) . '">'
         . '<button type="submit" aria-label="' . e($label) . '"' . ($disabled ? ' disabled' : '') . '>' . icon($ic) . '</button></form>';
     return '<div class="line">'
-        . '<div class="line-thumb tint-' . cat_slug($category) . '">' . food_art($category) . '</div>'
+        . '<div class="line-thumb tint-' . cat_slug($category) . '">' . item_visual(menu_photos()[$id] ?? null, $category, $l['item_name']) . '</div>'
         . '<div class="line-name">' . e($l['item_name'])
         . '<span class="small">' . e(peso($l['price'])) . ' each' . ((int) $l['in_stock'] ? '' : ' · <strong class="faint">not enough left</strong>') . '</span></div>'
         . '<div class="stepper">'

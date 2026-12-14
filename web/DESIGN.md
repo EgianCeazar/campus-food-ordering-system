@@ -27,4 +27,4 @@ so the site feels familiar instead of like a school prototype.
 - **Type:** the system UI font (Segoe UI on Windows, SF on Apple, Roboto on Android). Headings 700–800 with slightly tight letter-spacing.
 - **Shape:** 14 px card radius, pill buttons and chips, soft shadows that grow on hover.
 - **Icons and food art:** drawn as inline SVG in `app/ui.php`, so they work offline and under the strict CSP.
-  Menu photos placed in `public/uploads/menu/` replace the drawings automatically (the file names are in `menu_items.image_path`).
+  Every dish now has a real photo in `public/uploads/menu/` (sources in PHOTO_CREDITS.md). A stall's cover uses its first dish's photo. If a photo file is missing, the drawing is shown instead.

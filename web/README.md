@@ -127,7 +127,7 @@ web/
 └── storage/receipts/      uploaded GCash screenshots (outside public/)
 ```
 
-The look is explained in DESIGN.md: which ideas came from foodpanda, GrabFood and campus ordering apps, plus the colours and type.
+The look is explained in DESIGN.md: which ideas came from foodpanda, GrabFood and campus ordering apps, plus the colours and type. Menu photos come from Unsplash; sources are listed in PHOTO_CREDITS.md.
 
 ## Security
 
