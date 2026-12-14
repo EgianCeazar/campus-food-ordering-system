@@ -5,8 +5,6 @@ Students order from campus stalls between classes, pick a pickup time for today,
 
 COMP 018 · Database Administration · Final Project · **Group 6**
 
-Members: Joshua Kurt Manzano · Egian Caezar Falame · Ching San Abian · Rayan Sajuela
-
 ![MySQL 8](https://img.shields.io/badge/MySQL-8.0.20%2B-4479A1?logo=mysql&logoColor=white)
 ![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white)
 ![No framework](https://img.shields.io/badge/framework-none-lightgrey)
@@ -296,11 +294,7 @@ campus-food-ordering-system/
 
 ## Credits
 
-- Built by **Group 6** for COMP 018 Database Administration, Polytechnic University of the Philippines:
-  - Manzano, Joshua Kurt
-  - Falame, Egian Caezar
-  - Abian, Ching San
-  - Sajuela, Rayan
+- Built by **Group 6** for COMP 018 Database Administration, Polytechnic University of the Philippines.
 - Menu photos from [Unsplash](https://unsplash.com) under the Unsplash License; sources are in [web/PHOTO_CREDITS.md](web/PHOTO_CREDITS.md).
 - Design patterns studied from foodpanda, GrabFood and campus mobile-ordering apps (see [web/DESIGN.md](web/DESIGN.md)).
   This is a school project and is not affiliated with any of them.
