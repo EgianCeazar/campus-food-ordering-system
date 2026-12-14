@@ -1,6 +1,8 @@
 -- =====================================================================
 --  CAMPUS FOOD ORDERING SYSTEM  -  Database Build Script
 --  COMP 018 - Database Administration  |  Final Project  |  Group 6
+--  Members: Manzano, Joshua Kurt; Falame, Egian Caezar;
+--           Abian, Ching San; Sajuela, Rayan
 --  Target: MySQL 8.0.20 or newer (tested on MySQL 8.0.46)
 --
 --  Run as root (or any account with CREATE USER and EVENT privileges):
